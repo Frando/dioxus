@@ -75,6 +75,7 @@ pub struct Config {
     pub(crate) additional_windows_args: Option<String>,
     pub(crate) tray_icon_show_window_on_click: bool,
     pub(crate) navigation_handler: Option<NavigationHandler>,
+    pub(crate) automation: bool,
 
     #[allow(clippy::type_complexity)]
     pub(crate) on_window: Option<Box<dyn FnMut(Arc<Window>, &mut VirtualDom) + 'static>>,
@@ -130,6 +131,7 @@ impl Config {
             additional_windows_args: None,
             tray_icon_show_window_on_click: true,
             navigation_handler: None,
+            automation: false,
         }
     }
 
@@ -338,6 +340,16 @@ impl Config {
     /// See <https://github.com/DioxusLabs/dioxus/issues/4528#issuecomment-3476430611>
     pub fn with_disable_dma_buf_on_wayland(mut self, disable: bool) -> Self {
         self.disable_dma_buf_on_wayland = disable;
+        self
+    }
+
+    /// Allow WebDriver automation of the webview.
+    ///
+    /// On Linux this lets `WebKitWebDriver` start the app as its browser and
+    /// control the first window's webview, as tauri-driver does. Only one
+    /// web context per process may allow automation. No effect elsewhere.
+    pub fn with_automation(mut self, allow: bool) -> Self {
+        self.automation = allow;
         self
     }
 

@@ -270,6 +270,8 @@ impl WebviewInstance {
                 None
             }
         }));
+        // WebDriver automation, see `Config::with_automation`.
+        web_context.set_allows_automation(cfg.automation);
         let edit_queue = shared.websocket.create_queue();
         let asset_handlers = AssetHandlerRegistry::new();
         let edits = WebviewEdits::new(dom.runtime(), edit_queue.clone());
